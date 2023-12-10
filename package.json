@@ -4,9 +4,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "start:prod": "node ./dist/server.ts",
-    "build": "tsc",
-    "start:dev": "ts-node-dev --respawn --transpile-only src/server.ts",
+    "start:prod": "node init && node ./dist/server.ts",
+    "build": "node init && tsc",
+    "start:dev": "node init && ts-node-dev --respawn --transpile-only src/server.ts",
     "lint": "eslint src --ignore-path .eslintignore --ext .ts",
     "lint:fix": "npm run lint --fix",
     "prttier:fix": "npx prettier --write src",
@@ -30,6 +30,7 @@
     "cors": "^2.8.5",
     "dotenv": "^16.3.1",
     "express": "^4.18.2",
-    "mongoose": "^8.0.3"
+    "mongoose": "^8.0.3",
+    "node-fetch": "^3.3.2"
   }
 }
